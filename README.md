@@ -11,9 +11,13 @@ Leap 是一个可以自由添加插件的开源 macOS 启动器。把常用脚�
 [下载 Leap](https://github.com/yuyedaidao/Leap/releases/latest) · [浏览现成插件](https://github.com/yuyedaidao/LeapPlugins)
 
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/d46f8eb7-9f1d-4630-95fe-4c009266f739" poster="Docs/media/leap-demo-poster.png" width="800" controls muted loop playsinline></video>
+  <video src="https://github.com/user-attachments/assets/6c4782d1-052c-41ce-929d-b231bdbf07de" poster="Docs/media/leap-demo-poster.png" width="800" controls muted loop playsinline></video>
 </p>
 <p align="center"><sub>▶ 54 秒演示：搜索任意 App · 插件即命令 · 用 AI 写插件</sub></p>
+
+
+
+
 
 ## 安装
 
