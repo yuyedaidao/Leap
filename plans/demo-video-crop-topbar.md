@@ -44,7 +44,7 @@
 - [x] 抽帧自检：`t = 8 / 12 / 20 / 30 / 45 s` 各取一帧，断言画面顶部 0–90 px 既没有高亮横条也没有可 OCR 的文字（不应再出现「预览」「文件」「bg.png」「搜索」）
 - [ ] 确认启动器面板与字幕都没被裁到：OCR 应仍读到搜索词与字幕原文
 - [x] 从新成片取一帧（与原海报同时间点）覆盖 `Docs/media/leap-demo-poster.png`（1920×1080），并覆盖 `Docs/media/leap-demo.mp4`
-- [ ] 提交 LeapVideo 仓库的取景改动；在 Leap 仓库提交新素材（`docs(readme): 重剪辑裁掉录屏顶部的菜单栏与工具栏`）并推送
+- [x] 提交 LeapVideo 仓库的取景改动；在 Leap 仓库提交新素材（`docs(readme): 重剪辑裁掉录屏顶部的菜单栏与工具栏`）并推送
 
 ## Verification
 
