@@ -15,10 +15,6 @@ Leap 是一个可以自由添加插件的开源 macOS 启动器。把常用脚�
 </p>
 <p align="center"><sub>▶ 54 秒演示：搜索任意 App · 插件即命令 · 用 AI 写插件</sub></p>
 
-
-
-
-
 ## 安装
 
 系统要求：**macOS 26 或更高版本**，搭载 **Apple Silicon** 的 Mac。
