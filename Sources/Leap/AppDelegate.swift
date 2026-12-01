@@ -9,11 +9,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         persistsPreferences: !ProcessInfo.processInfo.arguments.contains("-leap-testing-support-directory")
     )
     let settingsWindowPresenter = SettingsWindowPresenter()
+    private let silentLoginLaunch = SilentLoginLaunch()
     private var launcherPanelController: LauncherPanelController?
     private var globalHotKey: GlobalHotKey?
     private(set) var settingsCoordinator: SettingsCoordinator?
+    // 必须在启动事件派发期间读出并缓存：currentAppleEvent 过了这一轮就取不到了。
+    private var launchedAsLoginItem = false
 
     func applicationWillFinishLaunching(_ notification: Notification) {
+        launchedAsLoginItem = Self.wasLaunchedAsLoginItem
         // 早于窗口创建设置策略，避免纯启动器形态下程序坞图标先闪一下再消失。
         let showsDockIcon = DockVisibility().isEnabled
         NSApp.setActivationPolicy(DockVisibility.activationPolicy(isEnabled: showsDockIcon))
@@ -47,7 +51,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     ? CGMainDisplayID() : nil
                 launcherPanelController.present(on: testingDisplay)
 #else
-                launcherPanelController.present()
+                // 登录项启动时默认静默常驻，只等用户主动触发（快捷键、程序坞图标、Finder 重开）。
+                if shouldPresentAtLaunch {
+                    launcherPanelController.present()
+                }
 #endif
                 presentTestingWebPlugin(in: model)
 
@@ -80,6 +87,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             logger.error("无法初始化 Leap 数据目录：\(error.localizedDescription)。")
         }
         startAppUpdates()
+    }
+
+    private var shouldPresentAtLaunch: Bool {
+        !(launchedAsLoginItem && silentLoginLaunch.isEnabled)
+    }
+
+    /// SMAppService 不提供「这次是登录拉起」的 API，只能看启动的 open application 事件是否带登录项标记。
+    private static var wasLaunchedAsLoginItem: Bool {
+        guard let event = NSAppleEventManager.shared().currentAppleEvent else { return false }
+        return event.eventID == kAEOpenApplication
+            && event.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
     }
 
     private func startAppUpdates() {

@@ -53,6 +53,19 @@ private struct LaunchBehaviorSection: View {
             }
 
             Toggle(
+                "登录启动时静默",
+                isOn: Binding(
+                    get: { coordinator.silencesLoginLaunch },
+                    set: { coordinator.setSilencesLoginLaunch($0) }
+                )
+            )
+            .accessibilityIdentifier("settings.silentLoginLaunchToggle")
+            .disabled(!coordinator.loginItemState.isEnabled)
+            Text("登录启动时不弹出启动器，只注册全局快捷键；按快捷键、点程序坞图标或用 Finder 重开时才显示。")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            Toggle(
                 "在程序坞中显示图标",
                 isOn: Binding(
                     get: { coordinator.showsDockIcon },

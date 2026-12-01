@@ -61,6 +61,7 @@ final class SettingsCoordinator {
     private let shortcutStore: HotKeyShortcutStore
     private let applyShortcut: (HotKeyShortcut) throws -> Void
     private let dockVisibility: DockVisibility
+    private let silentLoginLaunch: SilentLoginLaunch
 
     let pluginInstallation: PluginInstallationModel
     let pluginStore: PluginStoreModel
@@ -69,6 +70,7 @@ final class SettingsCoordinator {
     private(set) var loginItemState: LoginItemState
     private(set) var loginItemError: String?
     private(set) var showsDockIcon: Bool
+    private(set) var silencesLoginLaunch: Bool
     private(set) var dockVisibilityError: String?
     private(set) var isRebuildingApplicationIndex = false
     private(set) var dataMessage: String?
@@ -78,15 +80,18 @@ final class SettingsCoordinator {
         launcher: LauncherModel,
         shortcutStore: HotKeyShortcutStore = .init(),
         dockVisibility: DockVisibility = .init(),
+        silentLoginLaunch: SilentLoginLaunch = .init(),
         applyShortcut: @escaping (HotKeyShortcut) throws -> Void
     ) {
         self.launcher = launcher
         self.shortcutStore = shortcutStore
         self.dockVisibility = dockVisibility
+        self.silentLoginLaunch = silentLoginLaunch
         self.applyShortcut = applyShortcut
         shortcut = shortcutStore.load()
         loginItemState = Self.currentLoginItemState()
         showsDockIcon = dockVisibility.isEnabled
+        silencesLoginLaunch = silentLoginLaunch.isEnabled
         pluginInstallation = PluginInstallationModel(paths: paths) { [weak launcher] in
             launcher?.reloadPlugins()
         }
@@ -134,6 +139,11 @@ final class SettingsCoordinator {
 
     func openSystemLoginItems() {
         SMAppService.openSystemSettingsLoginItems()
+    }
+
+    func setSilencesLoginLaunch(_ enabled: Bool) {
+        silentLoginLaunch.setEnabled(enabled)
+        silencesLoginLaunch = enabled
     }
 
     /// 策略切换失败时不落盘，避免设置显示关闭但程序坞图标还在。
