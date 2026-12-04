@@ -366,20 +366,18 @@ final class LauncherModel {
 
 
     private func activate(_ application: SystemApplicationDescriptor) {
-        // 运行/失败反馈沿用标题，否则两份 Xcode 分不清是哪一份。
+        // 启动即视为完成：不等 LaunchServices 返回，冷启动耗时不该挂在界面上。
+        recentStore.record(.application(path: application.historyKey))
+        rebuildRecentItems()
+        applicationDidLaunch?()
+        // 失败时面板已收起，只能记日志；用户可在最近列表里重试。
         let displayName = application.displayName ?? application.name
-        invocationState = .running(displayName)
-        Task { [weak self] in
-            guard let self else { return }
+        let launch = applicationLauncher
+        Task {
             do {
-                try await applicationLauncher(application.url)
-                guard !Task.isCancelled else { return }
-                recentStore.record(.application(path: application.historyKey))
-                rebuildRecentItems()
-                applicationDidLaunch?()
+                try await launch(application.url)
             } catch {
                 Self.logger.error("启动应用失败：\(displayName)，\(error.localizedDescription)。")
-                invocationState = .failed("无法启动 \(displayName)：\(error.localizedDescription)")
             }
         }
     }
